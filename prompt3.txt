@@ -1,0 +1,69 @@
+Lanjutkan SentinelForge. Sekarang buat web portal Next.js 14 App Router di folder web/.
+
+Environment variables (web/.env.example):
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY
+- AGENT_HMAC_SECRET
+- ADMIN_PASSWORD_HASH
+
+Halaman yang dibutuhkan:
+
+1. web/app/page.tsx — Public Leaderboard
+   - Tampilkan peserta sorted by score desc (live, polling 5s + Supabase Realtime)
+   - Kolom: rank, name, score, status, last_seen
+   - Badge merah "DIDISKUALIFIKASI" jika status=disqualified (dengan strikethrough)
+   - Klik peserta -> modal detail checklist (participant_checks + checks)
+
+2. web/app/admin/page.tsx — Admin Console
+   - Login form (password dari ADMIN_PASSWORD_HASH, rate-limited 5 attempt/menit)
+   - Session management: create, start, pause, stop, lihat session code
+   - Participant management: list, disqualify, requalify, remove
+   - Auto-refresh 3s
+   - Export CSV standings
+   - Audit log viewer (event_logs)
+
+3. web/app/api/v1/register/route.ts — POST
+   - Body: { name, session_code, vm_id }
+   - Validasi session_code, cek session running
+   - Buat participant baru atau resume jika vm_id sama
+   - Generate agent_token (HMAC(participant_id, AGENT_HMAC_SECRET))
+   - Return participant_id, agent_token, session_state
+
+4. web/app/api/v1/state/route.ts — GET
+   - Header: X-Agent-Token, X-Nonce, X-Signature (HMAC body+nonce)
+   - Return session state (status, difficulty, remaining_time)
+   - Verify nonce belum dipakai (insert ke nonces, tolak jika duplikat)
+
+5. web/app/api/v1/score/route.ts — POST
+   - Body: { participant_id, results: [{ check_code, passed, evidence }] }
+   - Verify HMAC signature & nonce
+   - Update participant_checks
+   - Hitung skor (eligible = failed at START; hanya check eligible yang dihitung)
+   - Update participants.score
+   - Return new score
+
+6. web/app/api/v1/snapshot/route.ts — POST
+   - Body: { participant_id, snapshot: {...} }
+   - Simpan baseline_snapshot peserta (dipanggil saat START)
+
+7. web/app/api/v1/heartbeat/route.ts — POST
+   - Update participants.last_seen
+
+8. web/app/api/v1/clock/route.ts — GET
+   - Return server time (untuk clock-skew correction)
+
+Middleware:
+- web/middleware.ts — rate limit /api/v1/* by IP, basic CORS
+
+Library:
+- web/lib/supabase.ts — Supabase client (anon + service role)
+- web/lib/hmac.ts — verifyAgentSignature(token, nonce, body, sig)
+- web/lib/scoring.ts — pure function computeScore(results, baseline) -> int
+
+Gunakan Tailwind CSS untuk styling. Dark mode default.
+Buat layout bersih, profesional, cocok untuk kompetisi.
+
+Setelah selesai, jalankan:
+  git add .
+  git commit -m "feat(web): add leaderboard, admin console, and agent API"

@@ -9,6 +9,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .vercel
+*.tsbuildinfo
 
 # Python
 __pycache__/
