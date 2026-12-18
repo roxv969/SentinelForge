@@ -1,0 +1,5 @@
+portal_url: "https://your-portal.vercel.app"
+agent_hmac_secret: "CHANGE_ME"
+poll_interval: 5
+kiosk_port: 9090
+checks_dir: "checks"

@@ -1,0 +1,68 @@
+Lanjutkan SentinelForge. Sekarang buat Python agent di folder agent/.
+
+File yang dibutuhkan:
+- agent/config.example.yaml
+- agent/requirements.txt
+- agent/main.py
+- agent/agent_api.py       -- HMAC signing + HTTP client
+- agent/runner.py          -- check execution engine
+- agent/scoring.py         -- pure scoring function
+- agent/baseline.py        -- snapshot logic
+- agent/clock.py           -- clock skew correction
+
+config.example.yaml:
+  portal_url: "https://your-portal.vercel.app"
+  agent_hmac_secret: "CHANGE_ME"
+  poll_interval: 5
+  kiosk_port: 9090
+  checks_dir: "checks"
+
+requirements.txt:
+  requests
+  pyyaml
+  pywebview
+  psutil
+
+main.py:
+- Loop utama:
+  1. Sync clock dengan server (/api/v1/clock)
+  2. Fetch session state (/api/v1/state)
+  3. Jika state=running: jalankan semua check aktif via runner
+  4. Kirim hasil (/api/v1/score) dengan HMAC signature + nonce
+  5. Heartbeat (/api/v1/heartbeat)
+  6. Sleep poll_interval
+- Jika belum terdaftar: buka kiosk di localhost:9090 untuk registrasi
+- Persist session locally (~/.sentinel-forge/session.json) agar resume setelah reboot
+
+agent_api.py:
+- class AgentClient(portal_url, token, secret)
+- sign_request(method, path, body) -> {headers}
+  - Generate nonce (uuid4), timestamp
+  - Signature = HMAC-SHA256(secret, method + path + body + nonce + ts)
+  - Return headers: X-Agent-Token, X-Nonce, X-Timestamp, X-Signature
+- post(path, json) / get(path) dengan retry exponential backoff (3x)
+- Store-and-forward queue jika network gagal (simpan di ~/.sentinel-forge/queue/)
+
+runner.py:
+- load_checks(checks_dir) -> list[Check]
+- Check = { code, manifest, module, run(ctx) }
+- run_all(ctx) -> list[{code, passed, evidence}]
+- ctx = { os info, baseline_snapshot, config }
+- Error handling: check yang raise exception dianggap passed=False, evidence={"error": str(e)}
+
+scoring.py:
+- compute_score(results, baseline) -> int
+- Pure function: hanya hitung check yang eligible (baseline passed=False)
+- Weighted by check.points
+
+baseline.py:
+- snapshot() -> dict (ambil state awal sebelum peserta mulai fix)
+- compare(current, baseline) -> list perbedaan
+
+clock.py:
+- sync(server_url) -> offset seconds
+- now() -> server-aligned time
+
+Setelah selesai, jalankan:
+  git add .
+  git commit -m "feat(agent): add core agent, HMAC client, runner, and scoring"
