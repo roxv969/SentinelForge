@@ -1,66 +1,301 @@
-> **Check Curriculum Attribution:**
-> The 50 hardening checks in `agent/checks/` and `db/seed/checks.sql`
-> are aligned with [n0xnull/BlueForge](https://github.com/n0xnull/BlueForge)
-> by Abil Khosim (NoxNull), MIT License. Re-implemented for SentinelForge.
+> **Check Curriculum & Reference Attribution:**
+> SentinelForge is aligned with [n0xnull/BlueForge](https://github.com/n0xnull/BlueForge) by Abil Khosim (NoxNull), MIT License.
 
-# SentinelForge
+<div align="center">
 
-> Defend the box, not just capture the flag.
+<img src="assets/blueforge-icon-256.png" alt="SentinelForge" width="120"/>
 
-SentinelForge is an open-source defensive hardening (blue-team) competition platform for Ubuntu VMs. Competitors receive intentionally weakened Ubuntu virtual machines, remediate misconfigurations and vulnerabilities, and earn live automated scores as their defensive posture improves.
+# 🛡️ SentinelForge
 
-Original project by Farros (`roxvv969`).
+### Defensive Hardening Competition Platform — *defend the box, not just capture the flag.*
 
-## Key Features
+Point a class of Ubuntu VMs at a scoring server, let participants patch
+real vulnerabilities under a clock, and watch the leaderboard update **live**
+as each fix lands — automatically, no manual refresh, no spreadsheet grading.
+Free and open source, self-hosted on Vercel + Supabase.
 
-- **50-Check Architecture**: 10 implemented Ubuntu hardening checks + 40-check expansion framework across 4 difficulty tiers (`Easy` / `Medium` / `Hard` / `FITCOM`).
-- **Black-Box State Verification**: Read-only Python 3.10+ checks inspect live system configuration and state.
-- **Anti-Cheat Baseline**: Captures `baseline_snapshot` at session start so only checks that failed at start (`eligible=true`) award points.
-- **HMAC-Signed Agent & Anti-Replay**: Requests signed with HMAC-SHA256 + UUIDv4 nonces, exponential backoff retries, and local store-and-forward queue.
-- **Live Leaderboard & Admin Console**: Next.js 14 App Router + Tailwind CSS dark UI with Supabase Realtime, 5s/3s polling, CSV export, and audit logs.
-- **Kiosk Companion App**: Non-locking local companion window (`localhost:9090`) for VM registration, live score, countdown, and checklist feedback.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Ubuntu%20VM%20%2B%20Web-blue.svg)]()
+[![Python](https://img.shields.io/badge/agent-Python%203.10%2B-3776ab.svg)]()
+[![Next.js](https://img.shields.io/badge/web-Next.js%20%2F%20Vercel-black.svg)](https://vercel.com)
+[![Supabase](https://img.shields.io/badge/db-Supabase%20Realtime-3fcf8e.svg)](https://supabase.com)
 
-## Repository Structure
+<img src="assets/blueforge-horizontal-1200.png" alt="SentinelForge" width="520"/>
+
+[⬇️ Quickstart](#-quickstart) · [✨ Features](#-key-features) · [⚙️ How it works](#️-how-it-works) · [📖 Technical Design](docs/TECHNICAL-DESIGN.md) · [🧯 Troubleshooting](#-troubleshooting-organizer--participant-vm) · [⚠️ Disclaimer](DISCLAIMER.md)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Educational & Defensive Security Research Disclaimer**  
+> This project is developed strictly for educational purposes, defensive security research, and authorized security auditing. Users are solely responsible for complying with all applicable local, national, and international laws. See [`DISCLAIMER.md`](DISCLAIMER.md) for full terms.
+
+<details>
+<summary>🇮🇩 Baca dalam Bahasa Indonesia</summary>
+
+### SentinelForge — Platform Kompetisi Hardening Defensif
+
+**SentinelForge** adalah platform kompetisi keamanan defensif open-source yang dibangun di atas Vercel + Supabase. Peserta menerima VM Ubuntu yang sengaja dilemahkan dan berlomba *memperbaikinya* — setiap fix terdeteksi otomatis dan tercermin di papan skor live dalam hitungan detik.
+
+**Sistem check:** 50 check keamanan dalam 4 tingkat kesulitan (Easy → FITCOM). Check diverifikasi berdasarkan *end-state* sistem (bukan riwayat perintah), sehingga peserta bebas menggunakan tools apapun.
+
+**Fitur khusus:** Sistem hint (15 dari 50 check), anti-cheat berbasis snapshot, disqualifikasi instan dengan badge visual, dan live leaderboard.
+
+⚠️ VM yang di-provision hanya boleh berjalan di jaringan lomba yang terisolasi (host-only/air-gapped). Lihat [DISCLAIMER.md](DISCLAIMER.md).
+
+</details>
+
+## 🧩 The Problem
+
+Most "cybersecurity competition" tooling is either offense-only (CTF flags,
+attack ranges) or a pile of manual work for organizers: someone has to walk
+around with a checklist, SSH into every VM, and grade hardening steps by
+hand. Scores land minutes or hours after the fact, and participants get no
+live feedback on what they've actually fixed.
+
+**SentinelForge** is a **defensive** (blue-team / system-hardening)
+competition platform, closer to CyberPatriot than to a red-team CTF.
+Participants receive a deliberately-vulnerable Ubuntu VM and a time limit;
+every genuine fix — SSH hardened, firewall enabled, rogue accounts removed,
+backdoors cleaned up — is detected automatically by a lightweight agent and
+reflected on a public leaderboard within seconds, no grader required.
+
+## ✨ Key Features
+
+- 🎯 **Four difficulty tiers, 50 checks total** — Easy (6) · Medium (30) ·
+  Hard (all 50, zero hints — a full dress-rehearsal tier) · **FITCOM** (all
+  50, sized for the real ~4h event), picked per session by the organizer.
+  Checks run **No. 1 → 50 in genuine easiest-to-hardest order**, not just a
+  random or insertion-order list — both the kiosk and the admin panel
+  display that exact number next to every question.
+- 💡 **Hints that guide & instruct (30% hint policy)** — 15 of the 50 checks carry a guiding `hint_basic` (never a direct command/answer), distributed from Easy to Expert difficulty bands, while the remaining 70% stay hintless to encourage independent analysis.
+- 🧠 **Black-Box State Verification** — The agent inspects Linux system end-states (`check.py`), NOT terminal command history or specific CLI tools. Participants have 100% freedom to use any command (`sed`, `chmod`, `nano`, `vim`, GUI tools, or custom scripts). Any valid method that achieves the security objective earns points automatically without debate or misperception.
+- ⚖️ **Fair & evidence-backed anti-cheat** — a Baseline & Evidence system snapshots each VM at registration/START/STOP, so fixing a check *before* START doesn't earn points (closes the "pre-fix" loophole). Pre-fix checks are visually marked with a **red checkmark (`✔`) + "Pre-fix" badge** across the Admin Panel, Leaderboard, and Participant Kiosk UI.
+- 🚫 **Disqualify with instant alerts & visual badges** — clicking DQ freezes a participant's status: the agent stops scoring, an instant popup alert modal + persistent banner appears on the participant's VM kiosk, and the public Leaderboard displays a prominent red badge (`DIDISKUALIFIKASI`) with strikethrough score.
+- ⚡ **Truly live scoring** — leaderboard polls + Supabase Realtime, admin
+  console auto-refreshes participant status, and the agent's clock-skew
+  correction means scores keep flowing even when a cloned VM's system clock
+  is wrong (see [`docs/REVIEW-AND-CONCEPT-v2.md`](docs/REVIEW-AND-CONCEPT-v2.md) §2.1) —
+  no more waiting on a manual VMware/Ubuntu clock refresh.
+- 🧩 **Modular checks** — add a new hardening check by dropping a
+  `manifest.yaml` + `check.py` into `agent/checks/`; the scoring engine never
+  needs to change (plugin-style).
+- 🖥️ **Zero-setup, crash-resilient participant experience** — the agent
+  ships as a kiosk companion app (pywebview, with a browser-kiosk fallback)
+  that autostarts on VM boot: participants see registration, live score,
+  and remaining time without touching a terminal. Because participants hold
+  full `sudo` on their own VM for the whole round, a crash or `sudo reboot`
+  is expected, not exceptional — the agent persists its session locally and
+  resumes automatically, and the server treats a matching re-registration as
+  a resume rather than a rejection, so nobody gets locked out of their own
+  progress (disqualified participants are still correctly blocked from this
+  path).
+- 🔒 **Signed, replay-resistant networking** — HMAC-signed agent↔server
+  traffic with a nonce store that rejects replayed requests, exponential
+  backoff, and store-and-forward queuing so a flaky network during a
+  competition never silently drops a score.
+- 🛠️ **Hardened organizer console** — brute-force-limited admin login
+  (rate-limited, durably logged), a one-click CSV export of final
+  standings, and a full audit trail (`event_logs`) of every disqualify,
+  requalify, and removal.
+- 🆓 **100% free stack** — Vercel (web) + Supabase (Postgres/Realtime/Auth) +
+  a pure-Python agent. No paid services required to run a competition.
+
+## 🖼️ Screenshots
+
+<div align="center">
+
+**Live demo** — a participant's fix lands, the kiosk score updates instantly, and the public leaderboard catches up moments later — no manual refresh anywhere.
+
+<img src="assets/0-live-demo.gif" alt="SentinelForge — live scoring demo" width="820"/>
+
+**Leaderboard** — live rank, score, and countdown, no refresh needed.
+
+<img src="assets/2-leaderboard%20peserta.png" alt="SentinelForge — leaderboard" width="820"/>
+
+*Detailed score checklist is available by clicking a participant on the public leaderboard:*
+
+<img src="assets/7-leaderboard-score-detail.png" alt="SentinelForge — leaderboard score detail" width="820"/>
+
+**Admin console** — create sessions, start/pause/stop, manage participants, auto-refreshing.
+
+<img src="assets/1-dashboard%20web%20admin.png" alt="SentinelForge — admin dashboard" width="820"/>
+<img src="assets/4-dashboard%20create%20sesi.png" alt="SentinelForge — create session" width="820"/>
+
+**Participant kiosk** — a companion window (not fullscreen-lock), so participants can still use the terminal to work while registering and tracking their score live.
+
+<img src="assets/3-tampilan%20blueforge%20agent%20di%20vm.png" alt="SentinelForge — kiosk companion window" width="820"/>
+
+<img src="assets/5-pendaftaran%20peserta.png" alt="SentinelForge — kiosk registration" width="410"/>
+<img src="assets/6-soal%20dan%20pertandingan.png" alt="SentinelForge — kiosk dashboard checklist" width="410"/>
+
+</div>
+
+## 💻 System Requirements
+
+| | Organizer (web) | Participant (per VM) |
+|---|---|---|
+| Hosting | Free Vercel + Supabase project | — |
+| OS | — | Ubuntu (20.04–26.04), provisioned via `image/build/provision.sh` |
+| Runtime | Node.js 20+ (dev/build only — Vercel builds in the cloud) | Python 3.10+, root access (reads `/etc/shadow` etc.) |
+| Network | Public HTTPS endpoint (Vercel) | Outbound HTTPS to that endpoint — agent only *polls out*, so it works fine behind NAT |
+
+## 📦 Download VM Image
+
+> Pre-built VMware image — import and run, no manual provisioning needed.
+
+| File | Link | Notes |
+|---|---|---|
+| 🖥️ **SentinelForge / BlueForge VM (VMware .ova Archive)** | [⬇️ Download via Google Drive](https://tinyurl.com/BlueForge-VMWare) | 🔐 **RAR Password:** `blueforge` |
+| 🔧 **VMware Workstation Player** | [vmware.com/products/workstation-player](https://www.vmware.com/products/workstation-player.html) | Free for non-commercial use |
+
+**Import the VM:**
+1. Download & extract the `.rar` archive using password **`blueforge`**.
+2. Open VMware → **File → Open** → select the extracted `.ova` file.
+3. Import → start the VM.
+4. Boot → SentinelForge kiosk launches automatically. Fill in name + session code from your organizer.
+
+> **Organizer only:** after import, run `sudo bash image/build/provision.sh` once to plant intentional vulnerabilities before distributing the VM to participants.
+
+---
+
+## 🚀 Quickstart
+
+### 1. Database (Supabase)
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, run `db/schema.sql`, then `db/seed/difficulties.sql` and `db/seed/checks.sql`.
+   Upgrading an **existing** database? Run the relevant file(s) in `db/migrations/` first, then re-run the seed scripts.
+3. Note your **Project URL**, **anon key**, and **service_role key** (Settings → API).
+
+### 2. Web portal (Next.js)
+```bash
+cd web
+cp .env.example .env.local      # fill in Supabase creds + AGENT_HMAC_SECRET
+npm install
+npm run dev                     # http://localhost:3000
+```
+Deploy to Vercel: import the repo → set root directory to `web/` → fill in
+the environment variables.
+
+### 3. Agent (inside each participant's Ubuntu VM)
+```bash
+cd agent
+cp config.example.yaml config.yaml   # set portal_url to your deployed web URL
+pip install -r requirements.txt
+sudo python3 main.py                 # open http://localhost:9090 to register
+```
+Or launch the kiosk companion app instead of the bare agent:
+`python3 kiosk.py` (see [`docs/kiosk-setup.md`](docs/kiosk-setup.md) for
+autostart on VM boot).
+
+### 4. Run a competition
+1. On **`/admin`**: create a session, pick a difficulty (Easy/Medium/Hard/**FITCOM**), get a **session code**.
+2. Participants register at `localhost:9090` using that code.
+3. Organizer clicks **START** → every agent begins scoring simultaneously → live scores on **`/`**.
+4. **STOP** freezes scores → export results.
+
+> 🧭 First time self-hosting this end-to-end (repo → Supabase → Vercel → VM)?
+> See the detailed beginner walkthrough: [`docs/DEPLOYMENT-GUIDE.md`](docs/DEPLOYMENT-GUIDE.md).
+
+## 🎛️ What Each Piece Does
+
+| Component | What it does |
+|---|---|
+| `agent/` | Python agent — runs checks, computes score, signs & sends results, serves the local kiosk UI |
+| `web/app/api/v1/*` | Signed agent-facing API — register, state, score, heartbeat, snapshot, clock sync |
+| `web/app/page.tsx` | Public live leaderboard |
+| `web/app/admin/page.tsx` | Organizer console — sessions, participants, start/pause/stop, disqualify |
+| `db/` | Postgres schema + seed (difficulties, checks) + `leaderboard` view |
+| `db/migrations/` | Incremental SQL migrations for existing databases |
+| `image/build/provision.sh` | Plants intentional vulnerabilities into a base Ubuntu VM (idempotent — safe to re-run) |
+
+## ⚙️ How it Works
 
 ```
-sentinel-forge/
-├── agent/                  # Python 3.10+ scoring agent, runner, kiosk UI
-│   ├── checks/             # Hardening checks (manifest.yaml + check.py)
-│   └── kiosk/              # Systemd & desktop shortcut installer
-├── db/                     # Supabase PostgreSQL schema and seed SQL
-│   └── seed/
-├── docs/                   # Architecture, deployment, checks, anti-cheat docs
-├── image/build/            # Target VM vulnerability provisioning script
-├── tests/                  # Unit tests for checks, runner, and scoring
-└── web/                    # Next.js 14 App Router portal & /api/v1/*
+[ participant VM: sentinel-forge-agent ] --HTTPS (polling, signed)--> [ Next.js /v1 API ]
+                                                                              |
+                                                                       [ Supabase: Postgres + Realtime ]
+                                                                              |
+                                                            [ Web: live Leaderboard + Admin console ]
 ```
 
-## Quickstart
+The agent sits behind NAT and only *polls out* — the server never needs to
+reach into a participant's VM. Every scoring cycle: sync clock with the
+server (no manual clock fixing needed) → fetch competition state → run the
+active checks → compute the score (pure function, `eligible = failed at
+START`) → sign and send. Full design in
+[`docs/TECHNICAL-DESIGN.md`](docs/TECHNICAL-DESIGN.md).
 
-1. **Database**: Run `db/schema.sql`, `db/seed/difficulties.sql`, and `db/seed/checks.sql` in Supabase SQL Editor.
-2. **Web Portal**:
-   ```bash
-   cd web
-   cp .env.example .env.local
-   npm install && npm run dev
-   ```
-3. **Target VM & Agent** (inside an isolated lab network):
-   ```bash
-   sudo bash image/build/provision.sh
-   cp agent/config.example.yaml agent/config.yaml
-   sudo bash agent/kiosk/install-kiosk.sh
-   ```
+## 🗺️ Roadmap
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the complete setup guide.
+- **v0.1.0** *(current)* — Initial SentinelForge release: Next.js 14 App Router portal, Supabase schema + 50-check curriculum aligned with BlueForge, Python 3.10+ HMAC-signed agent, kiosk companion UI, and full documentation.
+- **Next up** — richer plugin API for community-contributed checks, an evidence viewer UI, Windows participant VM support, and a Go rewrite of the agent for a smaller footprint.
+- **v1.0** — production hardening: multi-organizer orgs, PDF export, and a fuller admin audit UI on top of `event_logs`.
 
-## Contributing
+See [`docs/V0.2-PLAN.md`](docs/V0.2-PLAN.md) and [`CHANGELOG.md`](CHANGELOG.md) for details.
 
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for check authoring guidelines and PR expectations.
+## 🤝 Contributing & Security
 
-## Disclaimer
+Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Add a new
+check by implementing `run(ctx) -> {"passed": bool, "evidence": {...}}`
+in `agent/checks/<code>/check.py`; the engine needs no other change.
 
-SentinelForge intentionally introduces vulnerabilities into target VM images for training and competition purposes. Deploy target VMs **only in isolated or air-gapped networks**. See [DISCLAIMER.md](DISCLAIMER.md).
+Found a vulnerability in the platform itself (not one of the intentionally
+planted training vulnerabilities)? Report it via [SECURITY.md](SECURITY.md) —
+please don't open a public issue.
 
-## License
+## 🧯 Troubleshooting (Organizer / Participant VM)
 
-MIT License — see [LICENSE](LICENSE).
+Quick reference for the two operations organizers run most often on a
+participant VM. Full step-by-step lives in
+[`docs/DEPLOYMENT-GUIDE.md`](docs/DEPLOYMENT-GUIDE.md#-troubleshooting).
+
+**First run on a fresh VM clone:**
+```bash
+cd ~/sentinel-forge
+git pull
+sudo bash image/build/provision.sh
+```
+
+**Pulling a code update onto an already-installed VM** — the kiosk/agent
+installed to `/opt/sentinel-forge-agent/` by `install-kiosk.sh` is a separate
+copy from the git checkout. Resync after `git pull`:
+```bash
+cd ~/sentinel-forge
+git pull
+sudo bash agent/kiosk/install-kiosk.sh
+sudo systemctl restart sentinel-forge-agent
+```
+
+**Kiosk window accidentally closed by a participant:** `kiosk.py`
+auto-reopens the window on its own within ~2 seconds. If stuck, double-click
+the **"Restart SentinelForge"** shortcut on the Desktop.
+
+**Common diagnostic commands:**
+```bash
+systemctl status sentinel-forge-agent
+ps aux | grep -E "kiosk.py|main.py"
+journalctl -u sentinel-forge-agent -n 50 --no-pager
+```
+
+## ⚠️ Disclaimer
+
+This platform intentionally plants security vulnerabilities into VMs for
+training purposes. **Isolated/air-gapped competition networks only** — see
+[DISCLAIMER.md](DISCLAIMER.md) before deploying.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Farros (`roxv969`).
+
+---
+
+<div align="center">
+
+Original project by **Farros (`roxv969`)** — SentinelForge. Check curriculum aligned with [n0xnull/BlueForge](https://github.com/n0xnull/BlueForge) (Abil Khosim, MIT License).
+
+<sub>Stop collecting flags. Start patching real vulnerabilities. 🛡️</sub>
+
+</div>
