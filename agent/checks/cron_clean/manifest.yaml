@@ -1,0 +1,8 @@
+code: cron_clean
+title: "No suspicious cron jobs"
+description: "Tidak boleh ada cron job mencurigakan atau reverse shell"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Audit /etc/crontab, /etc/cron.d/, dan /var/spool/cron/crontabs/."
+order_index: 8

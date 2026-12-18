@@ -1,0 +1,8 @@
+code: ssh_password_auth
+title: "SSH password authentication disabled"
+description: "Autentikasi password SSH harus dinonaktifkan (key-only)"
+difficulty: easy
+tier: easy
+points: 10
+hint_basic: "Nonaktifkan PasswordAuthentication di konfigurasi sshd."
+order_index: 2

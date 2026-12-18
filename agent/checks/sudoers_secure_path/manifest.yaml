@@ -1,0 +1,8 @@
+code: sudoers_secure_path
+title: "Sudoers secure_path configured"
+description: "/etc/sudoers harus mendefinisikan Defaults secure_path"
+difficulty: easy
+tier: easy
+points: 10
+hint_basic: "Pastikan Defaults secure_path ada di /etc/sudoers."
+order_index: 5

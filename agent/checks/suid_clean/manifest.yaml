@@ -1,0 +1,8 @@
+code: suid_clean
+title: "No unauthorized SUID binaries in user/temp dirs"
+description: "Tidak boleh ada file SUID di /tmp, /home, /var/tmp"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Cari dan hapus bit SUID pada file di /tmp, /home, dan /var/tmp."
+order_index: 9
