@@ -1,0 +1,9 @@
+code: duplicate_uid_removed
+title: Hapus Akun dengan UID Kembar (Duplicate UID)
+description: Setiap akun pengguna pada sistem harus memiliki pengenal numerik unik
+  (UID), tidak boleh ada dua akun yang berbagi UID yang sama.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 26

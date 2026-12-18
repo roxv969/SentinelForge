@@ -1,0 +1,10 @@
+code: sshd_config_perm
+title: Amankan Izin Berkas Konfigurasi SSH
+description: Berkas konfigurasi daemon SSH tidak boleh dapat diubah oleh grup maupun
+  pengguna lain.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Periksa izin akses berkas konfigurasi daemon SSH -- hanya pemilik yang
+  boleh menulis.
+order_index: 21

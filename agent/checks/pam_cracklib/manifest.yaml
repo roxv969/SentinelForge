@@ -1,8 +1,0 @@
-code: pam_cracklib
-title: "PAM password quality module active"
-description: "pam_cracklib atau pam_pwquality harus aktif di PAM"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Pastikan pam_cracklib.so atau pam_pwquality.so terpasang di /etc/pam.d/common-password."
-order_index: 25

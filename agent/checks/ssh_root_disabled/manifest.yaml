@@ -1,0 +1,10 @@
+code: ssh_root_disabled
+title: Nonaktifkan Login Root melalui SSH
+description: Konfigurasi layanan SSH harus diamankan agar tidak mengizinkan autentikasi
+  langsung sebagai pengguna superuser (root).
+difficulty: easy
+tier: easy
+points: 10
+hint_basic: Periksa berkas konfigurasi SSH daemon untuk opsi pembatasan login root.
+  Setelah diubah, pastikan layanan membaca ulang konfigurasi.
+order_index: 1

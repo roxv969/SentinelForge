@@ -1,0 +1,9 @@
+code: suid_bash_removed
+title: Hapus Shell Backdoor Berbit SUID
+description: Berkas eksekusi shell berhak akses istimewa (SUID binary) yang tidak
+  sah di sistem harus ditemukan dan dihapus.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 23

@@ -1,0 +1,10 @@
+code: unsafe_path_removed
+title: Hapus Direktori Tidak Aman dari PATH Sistem
+description: Variabel jalur pencarian eksekusi global (PATH) tidak boleh memuat direktori
+  kerja relatif atau direktori yang dapat diubah sembarang pengguna.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Telusuri berkas konfigurasi profil/login global (/etc/profile, /etc/environment,
+  dll) untuk menemukan penyisipan titik (.) atau jalur tidak aman pada variabel PATH.
+order_index: 29

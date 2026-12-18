@@ -1,8 +1,0 @@
-code: sudo_logging
-title: "Sudo command logging enabled"
-description: "Defaults logfile=/var/log/sudo.log harus aktif di sudoers"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Tambahkan Defaults logfile=/var/log/sudo.log di /etc/sudoers."
-order_index: 29

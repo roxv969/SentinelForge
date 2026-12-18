@@ -1,0 +1,9 @@
+code: ssh_permitempty_disabled
+title: Larang Autentikasi SSH dengan Kata Sandi Kosong
+description: Konfigurasi layanan SSH harus menolak percobaan login autentikasi bagi
+  akun tanpa kata sandi.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 16

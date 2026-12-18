@@ -1,8 +1,0 @@
-code: syslog_remote
-title: "Remote syslog forwarding configured"
-description: "rsyslog harus dikonfigurasi mengirim log ke server remote"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Tambahkan target remote (@ atau @@) di /etc/rsyslog.conf atau /etc/rsyslog.d/."
-order_index: 24

@@ -1,8 +1,0 @@
-code: tcp_syncookies
-title: "TCP SYN cookies enabled"
-description: "net.ipv4.tcp_syncookies harus bernilai 1"
-difficulty: hard
-tier: hard
-points: 30
-hint_basic: "Set net.ipv4.tcp_syncookies = 1 di sysctl."
-order_index: 36

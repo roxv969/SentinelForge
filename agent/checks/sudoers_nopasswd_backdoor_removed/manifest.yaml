@@ -1,0 +1,10 @@
+code: sudoers_nopasswd_backdoor_removed
+title: Hapus Backdoor Sudo Tanpa Kata Sandi
+description: Berkas drop-in sudoers yang memberi hak akses root penuh tanpa kata sandi
+  (NOPASSWD) kepada akun tidak sah harus ditemukan dan dihapus.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: 'Periksa isi direktori /etc/sudoers.d/ -- cari berkas yang memberi akses
+  ''NOPASSWD: ALL'' ke akun yang tidak seharusnya punya hak itu.'
+order_index: 44

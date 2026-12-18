@@ -1,0 +1,9 @@
+code: uid0_unique
+title: Pastikan Hanya Root yang Memiliki UID 0
+description: Tidak boleh terdapat akun pengguna biasa yang berbagi User ID (UID 0)
+  dengan akun superuser (root).
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 13

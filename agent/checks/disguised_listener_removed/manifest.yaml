@@ -1,0 +1,10 @@
+code: disguised_listener_removed
+title: Hapus Listener Backdoor Berkedok Agen Monitoring
+description: Sebuah proses berkedok agen monitoring resmi ternyata membuka koneksi
+  jaringan di port tidak standar. Layanan ini harus dihentikan dan dicegah berjalan
+  lagi.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: null
+order_index: 49

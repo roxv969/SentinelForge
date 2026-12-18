@@ -1,0 +1,9 @@
+code: shadow_backup_perm
+title: Amankan Salinan Cadangan /etc/shadow-
+description: Berkas cadangan kata sandi (/etc/shadow-) tidak boleh dapat dibaca atau
+  ditulis oleh pengguna lain.
+difficulty: hard
+tier: hard
+points: 10
+hint_basic: null
+order_index: 36

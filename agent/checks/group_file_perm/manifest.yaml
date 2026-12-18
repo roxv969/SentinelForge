@@ -1,0 +1,9 @@
+code: group_file_perm
+title: Amankan Izin Berkas /etc/group
+description: Berkas /etc/group tidak boleh dapat ditulis oleh grup maupun pengguna
+  lain.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 19

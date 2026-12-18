@@ -1,0 +1,10 @@
+code: cron_writable_script_removed
+title: Amankan Script yang Dijalankan Cron sebagai Root
+description: Naskah otomatis (script) yang dijalankan secara berkala dengan hak akses
+  root tidak boleh dapat diubah atau ditulis oleh pengguna biasa.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Periksa berkas skrip yang dipanggil oleh tugas terjadwal root. Masalahnya
+  ada pada hak akses tulis publik (world-writable) skrip tersebut.
+order_index: 28

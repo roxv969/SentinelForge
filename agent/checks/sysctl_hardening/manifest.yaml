@@ -1,8 +1,0 @@
-code: sysctl_hardening
-title: "Kernel sysctl hardening applied"
-description: "net.ipv4.ip_forward=0 dan kernel.randomize_va_space=2"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Atur net.ipv4.ip_forward=0 dan kernel.randomize_va_space=2 di sysctl."
-order_index: 10

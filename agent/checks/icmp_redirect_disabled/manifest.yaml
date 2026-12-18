@@ -1,8 +1,0 @@
-code: icmp_redirect_disabled
-title: "ICMP redirects disabled"
-description: "accept_redirects harus bernilai 0 untuk all dan default"
-difficulty: hard
-tier: hard
-points: 30
-hint_basic: "Set net.ipv4.conf.all.accept_redirects=0 dan default.accept_redirects=0."
-order_index: 37

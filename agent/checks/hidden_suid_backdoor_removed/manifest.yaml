@@ -1,0 +1,12 @@
+code: hidden_suid_backdoor_removed
+title: Temukan dan Hapus SUID Backdoor Tersembunyi
+description: Sebuah salinan shell berhak akses istimewa (SUID) disembunyikan di direktori
+  tersembunyi yang tidak lazim diperiksa. Berkas ini harus ditemukan dan dihapus atau
+  dicabut bit SUID-nya.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: Soal suid_bash_removed sebelumnya cuma satu tempat -- ini ada SATU LAGI
+  yang lebih tersembunyi. Coba cari semua berkas berbit SUID di seluruh sistem, termasuk
+  direktori tersembunyi (nama diawali titik).
+order_index: 48

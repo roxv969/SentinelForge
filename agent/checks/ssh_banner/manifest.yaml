@@ -1,8 +1,0 @@
-code: ssh_banner
-title: "SSH login banner configured"
-description: "Banner SSH harus diarahkan ke /etc/issue.net"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Set Banner /etc/issue.net di sshd_config dan isi /etc/issue.net."
-order_index: 20

@@ -1,8 +1,0 @@
-code: ssh_agent_disabled
-title: "SSH AllowAgentForwarding disabled"
-description: "AllowAgentForwarding harus diset no di sshd_config"
-difficulty: expert
-tier: fitcom
-points: 50
-hint_basic: "Set AllowAgentForwarding no di /etc/ssh/sshd_config."
-order_index: 48

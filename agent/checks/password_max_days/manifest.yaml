@@ -1,0 +1,9 @@
+code: password_max_days
+title: Terapkan Batas Masa Berlaku Kata Sandi
+description: Kebijakan usia kata sandi sistem harus membatasi masa berlaku maksimum
+  penggunaan kata sandi (maksimal 1 tahun).
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 15

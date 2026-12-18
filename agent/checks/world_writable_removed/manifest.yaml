@@ -1,0 +1,9 @@
+code: world_writable_removed
+title: Amankan Berkas yang Dapat Ditulis oleh Semua Pengguna
+description: Berkas rahasia di direktori aplikasi (/opt/dhc/secret.txt) tidak boleh
+  memiliki izin tulis untuk publik (world-writable).
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 22

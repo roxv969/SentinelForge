@@ -1,8 +1,0 @@
-code: unused_services_disabled
-title: "Unused legacy services disabled"
-description: "Layanan telnet, ftp, rsh, dan rlogin harus nonaktif"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Matikan dan disable service telnet, vsftpd, rsh, dan rlogin."
-order_index: 21

@@ -1,8 +1,0 @@
-code: bash_history_secure
-title: "Bash history secured"
-description: "HISTCONTROL dikonfigurasi dan .bash_history chmod 600"
-difficulty: expert
-tier: fitcom
-points: 50
-hint_basic: "Set HISTCONTROL di /etc/profile dan chmod 600 /root/.bash_history."
-order_index: 42

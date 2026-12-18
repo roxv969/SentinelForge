@@ -1,8 +1,0 @@
-code: ssh_port_changed
-title: "SSH default port changed"
-description: "sshd harus listen di port selain 22"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Ubah directive Port di /etc/ssh/sshd_config ke port non-standar."
-order_index: 7

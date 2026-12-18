@@ -1,0 +1,9 @@
+code: password_hash_strong
+title: Gunakan Algoritma Hash Password yang Kuat
+description: Algoritma hash password pada /etc/login.defs harus memakai metode kuat
+  (SHA512 atau YESCRYPT), bukan metode usang.
+difficulty: hard
+tier: hard
+points: 10
+hint_basic: Periksa algoritma hash password yang dikonfigurasi di /etc/login.defs.
+order_index: 35

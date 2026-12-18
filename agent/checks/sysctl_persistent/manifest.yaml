@@ -1,8 +1,0 @@
-code: sysctl_persistent
-title: "Persistent sysctl hardening file present"
-description: "/etc/sysctl.d/99-hardening.conf harus ada dan terisi"
-difficulty: expert
-tier: fitcom
-points: 50
-hint_basic: "Simpan parameter sysctl hardening di /etc/sysctl.d/99-hardening.conf."
-order_index: 45

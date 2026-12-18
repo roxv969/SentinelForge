@@ -1,8 +1,0 @@
-code: boot_loader_secure
-title: "Boot loader GRUB hardened"
-description: "GRUB password_pbkdf2 dan GRUB_DISABLE_RECOVERY=true harus aktif"
-difficulty: expert
-tier: fitcom
-points: 50
-hint_basic: "Tambahkan password_pbkdf2 GRUB dan set GRUB_DISABLE_RECOVERY=true di /etc/default/grub."
-order_index: 50

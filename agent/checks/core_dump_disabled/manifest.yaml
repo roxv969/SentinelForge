@@ -1,8 +1,0 @@
-code: core_dump_disabled
-title: "SUID core dumps disabled"
-description: "fs.suid_dumpable harus bernilai 0"
-difficulty: hard
-tier: hard
-points: 30
-hint_basic: "Set fs.suid_dumpable = 0 di sysctl."
-order_index: 33

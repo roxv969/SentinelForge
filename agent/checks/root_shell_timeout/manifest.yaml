@@ -1,8 +1,0 @@
-code: root_shell_timeout
-title: "Shell idle timeout configured"
-description: "TMOUT=600 harus dikonfigurasi di profile shell"
-difficulty: expert
-tier: fitcom
-points: 50
-hint_basic: "Set readonly TMOUT=600 di /etc/profile atau /etc/profile.d/."
-order_index: 41

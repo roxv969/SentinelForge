@@ -1,0 +1,10 @@
+code: root_home_perm
+title: Amankan Izin Akses Direktori Home Root
+description: Direktori rumah pengelola utama (/root) harus dibatasi izin aksesnya
+  agar tidak dapat diakses, dibaca, atau diubah oleh pengguna lain.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Gunakan perintah 'chmod 700 /root' atau 'chmod 750 /root' untuk mencabut
+  hak akses publik/others pada direktori rumah root.
+order_index: 14

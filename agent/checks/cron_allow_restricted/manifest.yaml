@@ -1,0 +1,10 @@
+code: cron_allow_restricted
+title: Batasi Pengguna yang Boleh Memakai Cron
+description: Penggunaan penjadwal tugas (cron) harus dibatasi lewat daftar izin (allow-list)
+  sehingga hanya akun root yang boleh membuat jadwal tugas.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Cron punya mekanisme daftar-izin bawaan berupa berkas di /etc/ -- buat
+  berkas tersebut dan isi hanya dengan akun yang berhak.
+order_index: 27

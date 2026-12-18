@@ -1,0 +1,9 @@
+code: dccp_module_disabled
+title: Nonaktifkan Modul Kernel DCCP
+description: Protokol jaringan yang jarang dipakai dan rawan (DCCP) harus dicegah
+  agar tidak dimuat oleh kernel.
+difficulty: hard
+tier: hard
+points: 10
+hint_basic: Modul kernel bisa dicegah dimuat lewat konfigurasi di /etc/modprobe.d/.
+order_index: 34

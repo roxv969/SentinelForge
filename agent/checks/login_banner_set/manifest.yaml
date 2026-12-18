@@ -1,0 +1,9 @@
+code: login_banner_set
+title: Pasang Banner Peringatan Login
+description: Sistem harus menampilkan peringatan penggunaan resmi (login banner) pada
+  /etc/issue.net sebelum pengguna masuk melalui jaringan.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 17

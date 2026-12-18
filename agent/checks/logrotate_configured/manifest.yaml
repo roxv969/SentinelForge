@@ -1,8 +1,0 @@
-code: logrotate_configured
-title: "Logrotate configured and valid"
-description: "Konfigurasi logrotate harus ada dan valid"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Pastikan /etc/logrotate.conf valid dengan logrotate -d."
-order_index: 23

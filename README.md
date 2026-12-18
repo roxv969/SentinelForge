@@ -1,3 +1,8 @@
+> **Check Curriculum Attribution:**
+> The 50 hardening checks in `agent/checks/` and `db/seed/checks.sql`
+> are aligned with [n0xnull/BlueForge](https://github.com/n0xnull/BlueForge)
+> by Abil Khosim (NoxNull), MIT License. Re-implemented for SentinelForge.
+
 # SentinelForge
 
 > Defend the box, not just capture the flag.

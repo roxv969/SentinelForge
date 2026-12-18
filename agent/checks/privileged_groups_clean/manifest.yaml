@@ -1,8 +1,0 @@
-code: privileged_groups_clean
-title: "Privileged groups contain no unauthorized users"
-description: "Grup sudo, wheel, dan adm tidak boleh berisi user tidak sah"
-difficulty: medium
-tier: medium
-points: 20
-hint_basic: "Audit anggota grup sudo, wheel, dan adm di /etc/group."
-order_index: 27

@@ -1,0 +1,9 @@
+code: cron_backdoor_removed
+title: Hapus Cron Job Backdoor
+description: Jadwal tugas otomatis (cron job) yang mencurigakan di direktori cron
+  sistem harus dibersihkan.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 25

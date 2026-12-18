@@ -1,0 +1,10 @@
+code: ufw_enabled
+title: Aktifkan Firewall UFW
+description: Sistem harus dilindungi oleh firewall internal yang aktif untuk menyaring
+  dan membatasi lalu lintas jaringan masuk.
+difficulty: easy
+tier: easy
+points: 10
+hint_basic: Aktifkan firewall dengan perintah 'ufw enable' dan pastikan statusnya
+  'active' via 'ufw status'.
+order_index: 2

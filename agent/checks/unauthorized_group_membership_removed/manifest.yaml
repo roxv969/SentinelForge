@@ -1,0 +1,11 @@
+code: unauthorized_group_membership_removed
+title: Cabut Keanggotaan Grup Berhak Akses Istimewa yang Tidak Sah
+description: Sebuah akun layanan menjadi anggota grup 'disk' tanpa keperluan yang
+  sah -- keanggotaan grup ini setara akses baca mentah ke seluruh perangkat blok (setara
+  akses root untuk membaca berkas apa pun). Keanggotaan ini harus dicabut.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: Cek anggota grup 'disk' di /etc/group -- grup ini setara akses baca-mentah
+  ke semua perangkat penyimpanan, bukan grup yang wajar dipakai akun layanan biasa.
+order_index: 50

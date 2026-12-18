@@ -1,8 +1,0 @@
-code: apparmor_enforcing
-title: "AppArmor profiles in enforcing mode"
-description: "AppArmor harus aktif dengan profile dalam mode enforce"
-difficulty: hard
-tier: hard
-points: 30
-hint_basic: "Aktifkan AppArmor dan jalankan aa-enforce pada profile."
-order_index: 31

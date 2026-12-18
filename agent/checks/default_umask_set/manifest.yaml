@@ -1,0 +1,9 @@
+code: default_umask_set
+title: Terapkan Nilai Umask Default Sistem yang Aman
+description: Kebijakan hak akses berkas bawaan sistem (UMASK) pada berkas /etc/login.defs
+  harus dikonfigurasikan agar tidak memberikan izin akses berlebihan pada berkas baru.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 8

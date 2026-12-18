@@ -1,0 +1,10 @@
+code: empty_password_removed
+title: Hapus Akun dengan Kata Sandi Kosong
+description: Setiap akun pengguna yang terdaftar di sistem wajib memiliki kata sandi
+  atau dalam status terkunci (tidak boleh kosong).
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Telusuri berkas kredensial sistem untuk menemukan akun tanpa hash kata
+  sandi. Kunci akun tersebut atau tetapkan kata sandi yang valid.
+order_index: 12

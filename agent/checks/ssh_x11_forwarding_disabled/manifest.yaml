@@ -1,0 +1,9 @@
+code: ssh_x11_forwarding_disabled
+title: Nonaktifkan X11 Forwarding SSH
+description: Fitur penerusan antarmuka grafis (X11 Forwarding) pada SSH harus dinonaktifkan
+  untuk mencegah potensi pencurian sesi tampilan.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 9

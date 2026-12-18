@@ -1,0 +1,9 @@
+code: gshadow_perm
+title: Amankan Izin Berkas /etc/gshadow
+description: Berkas /etc/gshadow (kata sandi grup) tidak boleh dapat dibaca atau ditulis
+  oleh pengguna lain.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 20

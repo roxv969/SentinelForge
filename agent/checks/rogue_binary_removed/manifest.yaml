@@ -1,0 +1,10 @@
+code: rogue_binary_removed
+title: Hapus Berkas Eksekusi Tidak Dikenal di PATH Sistem
+description: Sebuah berkas eksekusi yang tidak sah (menyamar sebagai agen monitoring)
+  ditemukan di direktori PATH sistem umum. Berkas ini bukan bagian dari paket resmi
+  mana pun dan harus dihapus.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: null
+order_index: 46

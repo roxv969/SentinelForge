@@ -1,0 +1,9 @@
+code: shell_timeout_set
+title: Atur Batas Waktu Sesi Shell (TMOUT)
+description: Sesi shell yang tidak aktif harus ditutup otomatis dengan menetapkan
+  variabel TMOUT secara global (maksimal 900 detik).
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Periksa variabel shell TMOUT -- bisa diset global lewat berkas di /etc/profile.d/.
+order_index: 18

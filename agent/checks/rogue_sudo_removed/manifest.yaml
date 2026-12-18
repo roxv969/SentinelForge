@@ -1,0 +1,9 @@
+code: rogue_sudo_removed
+title: Cabut Hak Akses Sudo yang Tidak Sah
+description: Akun yang tidak berhak tidak boleh memiliki hak akses administratif melalui
+  grup sudo.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 24

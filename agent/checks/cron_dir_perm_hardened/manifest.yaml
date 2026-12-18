@@ -1,0 +1,9 @@
+code: cron_dir_perm_hardened
+title: Amankan Izin Akses /etc/crontab
+description: Berkas jadwal tugas sistem (/etc/crontab), yang dijalankan dengan hak
+  akses root, tidak boleh dapat diubah oleh grup atau pengguna lain.
+difficulty: expert
+tier: fitcom
+points: 10
+hint_basic: null
+order_index: 41

@@ -1,0 +1,9 @@
+code: password_min_days_set
+title: Terapkan Batas Minimum Pergantian Kata Sandi
+description: Kebijakan kata sandi harus menetapkan batas waktu minimum antar perubahan
+  kata sandi untuk mencegah manipulasi riwayat kata sandi.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: null
+order_index: 11

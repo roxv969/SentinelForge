@@ -1,0 +1,10 @@
+code: ssh_max_auth_tries_limited
+title: Batasi Percobaan Autentikasi SSH (MaxAuthTries)
+description: Layanan SSH harus membatasi batas maksimum percobaan autentikasi gagal
+  per sesi untuk memitigasi serangan brute force.
+difficulty: medium
+tier: medium
+points: 10
+hint_basic: Batasi jumlah percobaan autentikasi SSH pada konfigurasi daemon untuk
+  memitigasi brute force.
+order_index: 10
