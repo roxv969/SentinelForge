@@ -1,0 +1,8 @@
+code: password_policy
+title: "Password complexity policy enforced"
+description: "pam_pwquality harus aktif dengan minlen >= 12"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Atur minlen = 12 di /etc/security/pwquality.conf dan aktifkan pam_pwquality."
+order_index: 13

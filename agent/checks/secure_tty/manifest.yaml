@@ -1,0 +1,8 @@
+code: secure_tty
+title: "Root console login restricted via securetty"
+description: "/etc/securetty harus membatasi terminal root (tanpa pts)"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Pastikan /etc/securetty ada dan tidak mengizinkan pts/*."
+order_index: 30

@@ -1,0 +1,8 @@
+code: root_password_locked
+title: "Root password locked"
+description: "Password akun root harus terkunci di /etc/shadow"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Kunci password root dengan passwd -l root."
+order_index: 11

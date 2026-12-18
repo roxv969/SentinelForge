@@ -1,0 +1,8 @@
+code: auditd_enabled
+title: "Auditd service and rules active"
+description: "Service auditd harus aktif dan memiliki audit rules"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Aktifkan auditd dan tambahkan rules di /etc/audit/rules.d/."
+order_index: 22

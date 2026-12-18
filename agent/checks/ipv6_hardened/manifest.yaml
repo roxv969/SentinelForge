@@ -1,0 +1,8 @@
+code: ipv6_hardened
+title: "IPv6 disabled via sysctl"
+description: "net.ipv6.conf.all.disable_ipv6 harus bernilai 1"
+difficulty: hard
+tier: hard
+points: 30
+hint_basic: "Set net.ipv6.conf.all.disable_ipv6 = 1 di sysctl."
+order_index: 35

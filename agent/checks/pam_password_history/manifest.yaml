@@ -1,0 +1,8 @@
+code: pam_password_history
+title: "PAM password history enforced"
+description: "pam_pwhistory dengan remember >= 5 harus aktif"
+difficulty: expert
+tier: fitcom
+points: 50
+hint_basic: "Tambahkan pam_pwhistory.so remember=5 di /etc/pam.d/common-password."
+order_index: 46

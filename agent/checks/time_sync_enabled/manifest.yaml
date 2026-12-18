@@ -1,0 +1,8 @@
+code: time_sync_enabled
+title: "Time synchronization service active"
+description: "NTP/chrony/systemd-timesyncd harus aktif"
+difficulty: expert
+tier: fitcom
+points: 50
+hint_basic: "Aktifkan chrony atau systemd-timesyncd."
+order_index: 49

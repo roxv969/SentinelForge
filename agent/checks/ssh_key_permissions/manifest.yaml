@@ -1,0 +1,8 @@
+code: ssh_key_permissions
+title: "SSH directory and private key permissions secure"
+description: "Direktori ~/.ssh harus chmod 700 dan private key chmod 600"
+difficulty: expert
+tier: fitcom
+points: 50
+hint_basic: "Set chmod 700 ~/.ssh dan chmod 600 pada private key."
+order_index: 43

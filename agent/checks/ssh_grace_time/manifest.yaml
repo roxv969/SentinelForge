@@ -1,0 +1,8 @@
+code: ssh_grace_time
+title: "SSH LoginGraceTime restricted"
+description: "LoginGraceTime harus <= 30 detik di sshd_config"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Set LoginGraceTime 30 di /etc/ssh/sshd_config."
+order_index: 17

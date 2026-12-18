@@ -1,0 +1,8 @@
+code: authorized_keys_secure
+title: "SSH authorized_keys permissions secure"
+description: "File ~/.ssh/authorized_keys harus chmod 600"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Jalankan chmod 600 pada setiap file authorized_keys."
+order_index: 19

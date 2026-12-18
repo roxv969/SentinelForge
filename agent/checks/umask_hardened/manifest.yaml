@@ -1,0 +1,8 @@
+code: umask_hardened
+title: "Default umask hardened"
+description: "umask 027 harus dikonfigurasi di /etc/profile dan /etc/login.defs"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Set umask 027 di /etc/profile dan UMASK 027 di /etc/login.defs."
+order_index: 15

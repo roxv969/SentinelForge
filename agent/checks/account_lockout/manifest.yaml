@@ -1,0 +1,8 @@
+code: account_lockout
+title: "Account lockout policy configured"
+description: "pam_faillock harus aktif dengan maksimal 5 kegagalan login"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Konfigurasi deny = 5 di /etc/security/faillock.conf atau /etc/pam.d/common-auth."
+order_index: 14

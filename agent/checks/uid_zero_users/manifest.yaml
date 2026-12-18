@@ -1,0 +1,8 @@
+code: uid_zero_users
+title: "Only root has UID 0"
+description: "Tidak boleh ada user dengan UID 0 selain root"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Periksa kolom UID (kolom ke-3) di /etc/passwd."
+order_index: 12

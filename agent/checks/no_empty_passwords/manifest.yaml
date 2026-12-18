@@ -1,0 +1,8 @@
+code: no_empty_passwords
+title: "No empty passwords permitted"
+description: "Tidak boleh ada akun tanpa password atau opsi nullok di PAM"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Kunci akun tanpa password dan hapus nullok di /etc/pam.d/common-auth."
+order_index: 26

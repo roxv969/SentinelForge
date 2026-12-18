@@ -1,0 +1,8 @@
+code: kernel_modules_blacklist
+title: "Uncommon filesystems blacklisted"
+description: "Modul kernel cramfs, freevxfs, dan jffs2 harus diblacklist"
+difficulty: hard
+tier: hard
+points: 30
+hint_basic: "Tambahkan blacklist/install /bin/true di /etc/modprobe.d/hardening.conf."
+order_index: 32

@@ -1,0 +1,8 @@
+code: ssh_ciphers_hardened
+title: "SSH strong ciphers configured"
+description: "sshd harus menggunakan cipher modern (chacha20/aes256-gcm)"
+difficulty: hard
+tier: hard
+points: 30
+hint_basic: "Konfigurasi Ciphers di sshd_config tanpa cipher CBC/arcfour/3des."
+order_index: 39

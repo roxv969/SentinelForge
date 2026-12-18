@@ -1,0 +1,8 @@
+code: ssh_allow_users
+title: "SSH AllowUsers restricted"
+description: "Akses SSH harus dibatasi dengan AllowUsers atau AllowGroups"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Tambahkan AllowUsers di /etc/ssh/sshd_config."
+order_index: 18

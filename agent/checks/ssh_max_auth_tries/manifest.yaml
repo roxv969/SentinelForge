@@ -1,0 +1,8 @@
+code: ssh_max_auth_tries
+title: "SSH MaxAuthTries restricted"
+description: "MaxAuthTries harus <= 3 di sshd_config"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Set MaxAuthTries 3 di /etc/ssh/sshd_config."
+order_index: 16

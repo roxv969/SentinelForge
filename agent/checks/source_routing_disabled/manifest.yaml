@@ -1,0 +1,8 @@
+code: source_routing_disabled
+title: "IP source routing disabled"
+description: "accept_source_route harus bernilai 0 untuk all dan default"
+difficulty: hard
+tier: hard
+points: 30
+hint_basic: "Set net.ipv4.conf.all.accept_source_route=0 dan default.accept_source_route=0."
+order_index: 38

@@ -1,0 +1,8 @@
+code: file_integrity_check
+title: "File integrity monitor installed"
+description: "AIDE atau Tripwire harus terpasang di sistem"
+difficulty: expert
+tier: fitcom
+points: 50
+hint_basic: "Install aide atau tripwire dan inisialisasi database."
+order_index: 44

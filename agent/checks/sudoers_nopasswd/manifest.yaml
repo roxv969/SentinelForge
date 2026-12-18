@@ -1,0 +1,8 @@
+code: sudoers_nopasswd
+title: "No NOPASSWD rules in sudoers"
+description: "Tidak boleh ada directive NOPASSWD di /etc/sudoers atau sudoers.d"
+difficulty: medium
+tier: medium
+points: 20
+hint_basic: "Hapus semua baris NOPASSWD dari /etc/sudoers dan /etc/sudoers.d/."
+order_index: 28

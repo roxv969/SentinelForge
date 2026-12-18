@@ -1,0 +1,8 @@
+code: ssh_mac_hardened
+title: "SSH strong MACs configured"
+description: "sshd harus menggunakan MAC kuat seperti hmac-sha2-512-etm"
+difficulty: hard
+tier: hard
+points: 30
+hint_basic: "Konfigurasi MACs di sshd_config dengan hmac-sha2-512-etm@openssh.com."
+order_index: 40
