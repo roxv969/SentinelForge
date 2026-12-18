@@ -1,4 +1,4 @@
-# Review & Concept v2 — BlueForge
+# Review & Concept v2 — SentinelForge
 
 Review menyeluruh (hulu ke hilir) atas kondisi platform per 2026-07-06, akar
 masalah bug "poin/timestamp tidak update otomatis", dan konsep v0.3 untuk
@@ -32,7 +32,7 @@ Bagian di bawah ini rinci per lapisan.
 | 9 | Tidak ada export hasil lomba (CSV/PDF) dari admin console | Panitia harus query manual ke Supabase utk laporan akhir | Direkomendasikan v0.3 (§4.3) |
 | 10 | `computed_at_ms` & `taken_at_server_ms` sebelumnya memakai jam lokal VM (bukan cuma header signing) | Ranking tie-break & bukti forensik ikut salah bila jam VM ngaco | **Diperbaiki** (§2.1) |
 | 11 | Port lokal kiosk/agent default `8080` bentrok dengan proxy Burp Suite/OWASP ZAP di mesin tester | Tak bisa jalankan agent & Burp bersamaan di komputer yang sama | **Diperbaiki** (§6) |
-| 12 | File TDD asli (`KONSEP-BlueForge.md`) hidup di luar repo git, tak pernah ter-upload ke GitHub, dan README lama linknya patah (`../...`) | Dokumen desain utama tidak terlihat/hilang di GitHub | **Diperbaiki** (§6) |
+| 12 | File TDD asli (`KONSEP-SentinelForge.md`) hidup di luar repo git, tak pernah ter-upload ke GitHub, dan README lama linknya patah (`../...`) | Dokumen desain utama tidak terlihat/hilang di GitHub | **Diperbaiki** (§6) |
 
 ---
 
@@ -276,7 +276,7 @@ bersih sejak awal, tidak ada yang perlu dihapus dari sisi git. Yang benar-benar
 "tidak penting"/tidak profesional ternyata bukan file sampah, melainkan
 **penamaan & lokasi dokumen**:
 
-- `KONSEP-BlueForge.md` (TDD asli, 1000+ baris) hidup
+- `KONSEP-SentinelForge.md` (TDD asli, 1000+ baris) hidup
   **di luar repo git** (satu folder di atas), sehingga **tidak pernah
   ter-upload ke GitHub** — dan README lama/baru sempat mereferensikannya
   dengan link yang salah. **Dipindahkan** (disalin, isi tidak diubah) ke

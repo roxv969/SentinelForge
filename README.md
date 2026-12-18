@@ -3,7 +3,7 @@
 
 <div align="center">
 
-<img src="assets/blueforge-icon-256.png" alt="SentinelForge" width="120"/>
+<img src="assets/sentinel-icon-256.png" alt="SentinelForge" width="120"/>
 
 # 🛡️ SentinelForge
 
@@ -20,7 +20,7 @@ Free and open source, self-hosted on Vercel + Supabase.
 [![Next.js](https://img.shields.io/badge/web-Next.js%20%2F%20Vercel-black.svg)](https://vercel.com)
 [![Supabase](https://img.shields.io/badge/db-Supabase%20Realtime-3fcf8e.svg)](https://supabase.com)
 
-<img src="assets/blueforge-horizontal-1200.png" alt="SentinelForge" width="520"/>
+<img src="assets/sentinel-horizontal-1200.png" alt="SentinelForge" width="520"/>
 
 [⬇️ Quickstart](#-quickstart) · [✨ Features](#-key-features) · [⚙️ How it works](#️-how-it-works) · [📖 Technical Design](docs/TECHNICAL-DESIGN.md) · [🧯 Troubleshooting](#-troubleshooting-organizer--participant-vm) · [⚠️ Disclaimer](DISCLAIMER.md)
 
@@ -126,7 +126,7 @@ reflected on a public leaderboard within seconds, no grader required.
 
 **Participant kiosk** — a companion window (not fullscreen-lock), so participants can still use the terminal to work while registering and tracking their score live.
 
-<img src="assets/3-tampilan%20blueforge%20agent%20di%20vm.png" alt="SentinelForge — kiosk companion window" width="820"/>
+<img src="assets/3-tampilan%20sentinel%20agent%20di%20vm.png" alt="SentinelForge — kiosk companion window" width="820"/>
 
 <img src="assets/5-pendaftaran%20peserta.png" alt="SentinelForge — kiosk registration" width="410"/>
 <img src="assets/6-soal%20dan%20pertandingan.png" alt="SentinelForge — kiosk dashboard checklist" width="410"/>
