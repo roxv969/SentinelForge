@@ -1,0 +1,46 @@
+Lanjutkan SentinelForge. Tahap terakhir: dokumentasi dan push ke GitHub.
+
+Buat dokumentasi di folder docs/:
+
+1. docs/ARCHITECTURE.md
+   - Diagram ASCII: [VM agent] --HTTPS--> [Next.js API] --> [Supabase]
+   - Alur scoring cycle (sync -> state -> run -> score -> sign -> send)
+   - Kontrak check (manifest + run(ctx))
+   - Anti-cheat: baseline snapshot, eligible logic, nonce replay
+
+2. docs/DEPLOYMENT.md
+   - Step-by-step beginner:
+     a. Supabase: create project, run schema.sql, seed
+     b. Vercel: import repo, set env vars
+     c. Agent: config.example.yaml -> config.yaml, install
+     d. Provision VM: bash provision.sh
+     e. Create session, start, pantau leaderboard
+
+3. docs/CHECKS.md
+   - Daftar 50 check (10 sudah ada, 40 placeholder dengan judul)
+   - Cara menambah check baru
+   - Format manifest.yaml
+
+4. docs/ANTI-CHEAT.md
+   - Baseline snapshot mechanism
+   - Pre-fix loophole & solusi (eligible=false)
+   - HMAC signing & nonce replay protection
+   - Disqualify flow
+
+5. docs/CONTRIBUTING.md
+   - Cara kontribusi check baru
+   - Code style
+   - PR template
+
+Update README.md dengan quickstart, fitur lengkap, struktur repo, cara kontribusi, license, attribution "original project by Farros (roxvv969)".
+
+Buat/update CHANGELOG.md (Keep a Changelog format):
+- v0.1.0 — initial scaffold, 10 checks, web portal, agent core
+
+Setelah semua file selesai, jalankan:
+  git add .
+  git commit -m "docs: complete documentation and changelog"
+  git remote add origin https://github.com/roxvv969/sentinel-forge.git
+  git push -u origin main
+
+Tampilkan URL repo baru dan ringkasan statistik.
