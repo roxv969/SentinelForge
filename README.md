@@ -148,11 +148,11 @@ reflected on a public leaderboard within seconds, no grader required.
 
 | File | Link | Notes |
 |---|---|---|
-| 🖥️ **SentinelForge / BlueForge VM (VMware .ova Archive)** | [⬇️ Download via Google Drive](https://tinyurl.com/BlueForge-VMWare) | 🔐 **RAR Password:** `blueforge` |
+| 🖥️ **SentinelForge VM (`SentinelForge_ova.zip`)** | [⬇️ Download via Google Drive](https://drive.google.com/file/d/1UruQnim-gyBdNOSoIshpMScSkQ1BdKPZ/view?usp=sharing) | ZIP archive (no password required) |
 | 🔧 **VMware Workstation Player** | [vmware.com/products/workstation-player](https://www.vmware.com/products/workstation-player.html) | Free for non-commercial use |
 
 **Import the VM:**
-1. Download & extract the `.rar` archive using password **`blueforge`**.
+1. Download & extract `SentinelForge_ova.zip`.
 2. Open VMware → **File → Open** → select the extracted `.ova` file.
 3. Import → start the VM.
 4. Boot → SentinelForge kiosk launches automatically. Fill in name + session code from your organizer.
