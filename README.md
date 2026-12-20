@@ -148,7 +148,7 @@ reflected on a public leaderboard within seconds, no grader required.
 
 | File | Link | Notes |
 |---|---|---|
-| 🖥️ **SentinelForge VM (`SentinelForge_ova.zip`)** | [⬇️ Download via Google Drive](https://drive.google.com/file/d/1UruQnim-gyBdNOSoIshpMScSkQ1BdKPZ/view?usp=sharing) | ZIP archive (no password required) |
+| 🖥️ **SentinelForge VM (`SentinelForge_ova.zip`)** | [⬇️ Download via Google Drive](https://drive.google.com/file/d/1UruQnim-gyBdNOSoIshpMScSkQ1BdKPZ/view?usp=sharing) | ZIP archive (no ZIP password) — Linux VM password: `sentinel123` |
 | 🔧 **VMware Workstation Player** | [vmware.com/products/workstation-player](https://www.vmware.com/products/workstation-player.html) | Free for non-commercial use |
 
 **Import the VM:**
