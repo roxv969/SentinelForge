@@ -45,6 +45,63 @@ export function verifyAgentSignature(
   }
 }
 
+export function isValidTimestamp(
+  timestamp: string,
+  maxSkewMs: number = NONCE_TTL_MS
+): boolean {
+  if (!timestamp || !/^\d+$/.test(timestamp)) return false;
+  const tsMs = Number(timestamp);
+  if (!Number.isFinite(tsMs)) return false;
+  return Math.abs(Date.now() - tsMs) <= maxSkewMs;
+}
+
+export function computeVmSignature(
+  secret: string,
+  method: string,
+  path: string,
+  body: string,
+  timestamp: string,
+  nonce: string
+): string {
+  const canonical = `${method.toUpperCase()}\n${path}\n${body}\n${timestamp}\n${nonce}`;
+  return crypto
+    .createHmac('sha256', secret)
+    .update(canonical, 'utf8')
+    .digest('hex');
+}
+
+export function verifyVmSignature(
+  secret: string,
+  method: string,
+  path: string,
+  body: string,
+  timestamp: string,
+  nonce: string,
+  sig: string
+): boolean {
+  if (!secret || !timestamp || !nonce || !sig) return false;
+  if (!isValidTimestamp(timestamp)) return false;
+  if (!/^[0-9a-fA-F]+$/.test(sig)) return false;
+  try {
+    const expected = computeVmSignature(
+      secret,
+      method,
+      path,
+      body,
+      timestamp,
+      nonce
+    );
+    const sigBuf = Buffer.from(sig, 'hex');
+    const expectedBuf = Buffer.from(expected, 'hex');
+    if (sigBuf.length === 0 || sigBuf.length !== expectedBuf.length) {
+      return false;
+    }
+    return crypto.timingSafeEqual(sigBuf, expectedBuf);
+  } catch {
+    return false;
+  }
+}
+
 export async function verifyAndConsumeNonce(
   supabase: SupabaseClient,
   nonce: string

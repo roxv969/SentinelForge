@@ -111,6 +111,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       participant_id: participantId,
       agent_token: agentToken,
+      agent_secret: agentToken,
       session_state: {
         id: session.id,
         name: session.name,
