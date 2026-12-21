@@ -1,5 +1,5 @@
 > **Check Curriculum & Reference Attribution:**
-> SentinelForge is aligned with [n0xnull/BlueForge](https://github.com/roxv969/SentinelForge) by Farrosx (NoxNull), MIT License.
+> SentinelForge is aligned with [n0xnull/SentinelForge](https://github.com/roxv969/SentinelForge) by Farrosx (NoxNull), MIT License.
 
 <div align="center">
 
